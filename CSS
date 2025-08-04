@@ -1,0 +1,9 @@
+/* Basic Responsive Design */
+body { font-family: Arial, sans-serif; margin: 0; background-color: #f4f7f6; }
+.job-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; padding: 1rem; }
+.job-card { background: white; border: 1px solid #ddd; padding: 1rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+/* Add styles for forms, buttons, header, etc. */
+/* Use media queries for smaller screens */
+@media (max-width: 768px) {
+    /* Adjust layout for tablets and phones */
+}
