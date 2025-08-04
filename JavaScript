@@ -1,0 +1,36 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const jobListingsContainer = document.getElementById('job-listings');
+    const searchBtn = document.getElementById('search-btn');
+
+    const API_BASE_URL = 'http://localhost:5000/api'; // Your backend URL
+
+    // Function to fetch and display jobs
+    async function fetchJobs() {
+        try {
+            const response = await fetch(`${API_BASE_URL}/jobs`);
+            const jobs = await response.json();
+
+            jobListingsContainer.innerHTML = ''; // Clear current listings
+            jobs.forEach(job => {
+                const jobCard = document.createElement('div');
+                jobCard.className = 'job-card';
+                jobCard.innerHTML = `
+                    <h3>${job.title}</h3>
+                    <p>${job.location}</p>
+                    <p>${job.description.substring(0, 100)}...</p>
+                    <a href="/job-details.html?id=${job._id}">View Details</a>
+                `;
+                jobListingsContainer.appendChild(jobCard);
+            });
+        } catch (error) {
+            console.error('Failed to fetch jobs:', error);
+        }
+    }
+
+    // You would add similar functions for login, register, posting jobs, etc.
+    // Example: Handling login form submission
+    // loginForm.addEventListener('submit', async (e) => { ... });
+
+    // Initial load
+    fetchJobs();
+});
